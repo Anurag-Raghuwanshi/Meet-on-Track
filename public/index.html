@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Journey details — Meet on Track</title>
+  <meta name="description" content="Meeting point, live tracking, planner and timetables for two trains." />
+  <meta name="theme-color" content="#1b1446" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Line icons used across the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1" /><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" /></symbol>
+      <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z" /><path d="M7 13l2 2M10 10l2 2M13 7l2 2" /></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4" /></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M6 17v2M18 17v2" /><path d="M4 17v-5l2-5h12l2 5v5z" /><circle cx="8" cy="14" r="1" /><circle cx="16" cy="14" r="1" /></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0" /><path d="M12 18l4-6" /></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0" /><circle cx="12" cy="19" r="1.2" /></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></symbol>
+    </defs>
+  </svg>
+
+  <header class="page-hero">
+    <div class="page-hero-photo" role="img" aria-label="Indian railway platform at dusk"></div>
+    <div class="page-hero-shade"></div>
+    <nav class="site-nav container">
+      <a class="logo" href="/">
+        <img src="/icons/icon.svg" alt="" width="38" height="38" />
+        <span>Meet on Track</span>
+      </a>
+      <div class="site-nav-right">
+        <button type="button" id="installAppBtn" class="pill-btn hidden"><svg class="ico"><use href="#i-download" /></svg> Install app</button>
+        <a href="/track" class="pill-btn">Live Train Status</a>
+        <a href="/" class="pill-btn"><svg class="ico"><use href="#i-home" /></svg> Home</a>
+      </div>
+    </nav>
+    <div class="container page-hero-text">
+      <h1>Journey details</h1>
+      <p>Meeting point, live tracking, planner and timetables for your two trains.</p>
+    </div>
+  </header>
+
+  <div class="tabbar">
+    <div class="container tabbar-inner">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="finder" role="tab">Meeting point</button>
+        <button class="tab-btn" data-tab="planner" role="tab">Plan &amp; pickup</button>
+        <button class="tab-btn" data-tab="routes" role="tab">Station to station</button>
+        <button class="tab-btn" data-tab="directory" role="tab">All trains</button>
+        <button class="tab-btn" data-tab="meetups" role="tab">Saved plans <span id="meetupCountBadge" class="badge-pill">0</span></button>
+      </nav>
+      <div class="health-pill" id="healthPill" title="Database &amp; API status">
+        <span class="dot"></span>
+        <span id="healthText">Connecting...</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="offlineBanner" class="offline-banner hidden">You are offline. Showing your last saved plan.</div>
+
+  <main class="container main-content">
+    <!-- TAB 1: MEETING POINT -->
+    <section id="tab-finder" class="tab-panel active">
+      <div class="presets-bar">
+        <span class="presets-label">Popular journeys</span>
+        <div class="preset-chips">
+          <button class="chip" data-preset="rajdhani">12951 × 12952 · Mumbai ↔ Delhi</button>
+          <button class="chip" data-preset="howrah">12301 × 12302 · Howrah ↔ Delhi</button>
+          <button class="chip" data-preset="shatabdi">12007 × 12008 · Chennai ↔ Bengaluru</button>
+          <button class="chip" data-preset="junction">12627 × 12137 · Karnataka &amp; Punjab Mail</button>
+          <button class="chip" data-preset="overtake">12925 × 12951 · Western line</button>
+        </div>
+      </div>
+
+      <form id="meetForm" class="planner-grid card">
+        <div class="traveller-box traveller-a">
+          <div class="traveller-header">
+            <span class="tag tag-a">TRAIN A</span>
+            <h3>First traveller</h3>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Traveller name</span>
+              <input type="text" id="personA" value="Aarav" placeholder="e.g. Aarav" required />
+            </label>
+            <label>
+              <span>Journey start date</span>
+              <input type="date" id="dateA" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="grow">
+              <span>Train</span>
+              <select id="trainA" required></select>
+            </label>
+            <label class="delay-input">
+              <span>Delay (min)</span>
+              <input type="number" id="delayA" value="0" min="-60" max="720" step="5" />
+            </label>
+          </div>
+          <div id="trainASummary" class="mini-route-meta"></div>
+        </div>
+
+        <div class="swap-col">
+          <button type="button" id="swapTrainsBtn" class="icon-btn" title="Swap train A and train B"><svg class="ico"><use href="#i-swap" /></svg></button>
+        </div>
+
+        <div class="traveller-box traveller-b">
+          <div class="traveller-header">
+            <span class="tag tag-b">TRAIN B</span>
+            <h3>Second traveller</h3>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Traveller name</span>
+              <input type="text" id="personB" value="Meera" placeholder="e.g. Meera" required />
+            </label>
+            <label>
+              <span>Journey start date</span>
+              <input type="date" id="dateB" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="grow">
+              <span>Train</span>
+              <select id="trainB" required></select>
+            </label>
+            <label class="delay-input">
+              <span>Delay (min)</span>
+              <input type="number" id="delayB" value="0" min="-60" max="720" step="5" />
+            </label>
+          </div>
+          <div id="trainBSummary" class="mini-route-meta"></div>
+        </div>
+
+        <div class="planner-actions">
+          <button type="button" class="btn btn-secondary" id="saveMeetupBtn" disabled>Save &amp; share meetup room</button>
+          <button type="submit" class="btn btn-primary" id="calculateBtn">Find meeting point</button>
+        </div>
+      </form>
+
+      <!-- Shared meetup room with live tracking -->
+      <div id="activeMeetupBanner" class="card meetup-room-banner hidden">
+        <div class="meetup-room-header">
+          <div>
+            <span class="tag tag-meet">SHARED MEETUP ROOM</span>
+            <span id="liveStatus" class="live-status off">Offline</span>
+            <h3 id="roomTitle">Meetup room</h3>
+            <p id="roomMeta" class="muted"></p>
+          </div>
+          <div class="room-actions">
+            <button type="button" id="copyRoomLinkBtn" class="btn btn-primary btn-sm"><svg class="ico"><use href="#i-link" /></svg> Share link</button>
+            <button type="button" id="closeRoomBtn" class="btn btn-ghost btn-sm">Leave room</button>
+          </div>
+        </div>
+
+        <div class="live-grid">
+          <div class="live-panel" id="liveLocationPanel">
+            <h4><svg class="ico"><use href="#i-signal" /></svg> Live location</h4>
+            <p class="muted">Share your phone's location. The app works out how late your train is and updates the plan for both of you.</p>
+            <div class="form-row">
+              <label>
+                <span>I am travelling in</span>
+                <select id="livePerson">
+                  <option value="A">Train A</option>
+                  <option value="B">Train B</option>
+                </select>
+              </label>
+            </div>
+            <div class="live-buttons">
+              <button type="button" id="shareLocationBtn" class="btn btn-primary btn-sm">Share my live location</button>
+              <button type="button" id="stopLocationBtn" class="btn btn-ghost btn-sm hidden">Stop sharing</button>
+            </div>
+            <details class="demo-box">
+              <summary>Demo mode (no train needed)</summary>
+              <div class="form-row">
+                <label class="grow">
+                  <span>Pretend I am at</span>
+                  <select id="demoStation"></select>
+                </label>
+                <label class="delay-input">
+                  <span>Minutes late</span>
+                  <input type="number" id="demoLate" value="25" min="-30" max="300" step="5" />
+                </label>
+              </div>
+              <button type="button" id="sendDemoLocationBtn" class="btn btn-secondary btn-sm">Send demo position</button>
+            </details>
+            <div id="liveEstimate" class="live-estimate muted">No live position yet.</div>
+            <div id="livePositions" class="live-positions"></div>
+          </div>
+
+          <div class="live-panel">
+            <h4><svg class="ico"><use href="#i-chat" /></svg> Check-ins &amp; quick messages</h4>
+            <div class="quick-msgs" id="quickMsgs">
+              <button type="button" class="chip" data-quick="I'm at the coach door">At the coach door</button>
+              <button type="button" class="chip" data-quick="Running 5 min late">Running 5 min late</button>
+              <button type="button" class="chip" data-quick="Come to my platform">Come to my platform</button>
+              <button type="button" class="chip" data-quick="I can see your train">I can see your train</button>
+            </div>
+            <form id="checkinForm" class="checkin-form">
+              <input type="text" id="checkinPerson" placeholder="Your name" required />
+              <input type="text" id="checkinCoach" placeholder="Coach &amp; seat (e.g. B4-32)" />
+              <input type="text" id="checkinStatus" placeholder="Short note (e.g. Waving from the left window)" required />
+              <button type="submit" class="btn btn-primary btn-sm">Post check-in</button>
+            </form>
+            <div id="checkinList" class="checkin-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsContainer" class="results-container hidden">
+        <div id="verdictCard" class="card verdict-card">
+          <div class="verdict-main">
+            <span id="verdictBadge" class="verdict-badge">CALCULATED</span>
+            <h2 id="verdictHeadline">—</h2>
+            <p id="verdictSubheadline" class="verdict-sub">—</p>
+            <div class="verdict-metrics" id="verdictMetrics"></div>
+            <div class="share-row">
+              <button type="button" id="sharePlanBtn" class="btn btn-primary"><svg class="ico"><use href="#i-link" /></svg> Share this plan</button>
+              <span class="muted">One link — your friend sees the same plan and live updates.</span>
+            </div>
+          </div>
+          <div id="feasibilityBox" class="feasibility"></div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="card advanced">
+            <div class="viz-header">
+              <div>
+                <h3><svg class="ico"><use href="#i-ruler" /></svg> Distance between the trains</h3>
+                <p class="muted">How far apart the two trains are over the journey</p>
+              </div>
+              <div class="gap-now"><span class="muted">At selected time</span> <strong id="gapNowValue" class="mono">—</strong></div>
+            </div>
+            <div id="gapChart" class="gap-chart"></div>
+          </div>
+          <div class="card" id="alertsCard">
+            <div class="viz-header">
+              <div>
+                <h3><svg class="ico"><use href="#i-bell" /></svg> Alerts</h3>
+                <p class="muted">Reminders before the meeting and alerts when the trains pass each other</p>
+              </div>
+            </div>
+            <div id="alertsList" class="alerts-list"></div>
+            <div class="alert-actions">
+              <button type="button" id="enableAlertsBtn" class="btn btn-secondary btn-sm"><svg class="ico"><use href="#i-bell" /></svg> Turn on notifications</button>
+              <button type="button" id="calendarBtn" class="btn btn-secondary btn-sm"><svg class="ico"><use href="#i-calendar" /></svg> Add to calendar</button>
+              <button type="button" id="whatsappBtn" class="btn btn-secondary btn-sm"><svg class="ico"><use href="#i-link" /></svg> Share link</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="moreDetailsBtn" class="btn btn-secondary more-details-btn" aria-expanded="false" aria-controls="resultsContainer">Show charts, map &amp; timetables</button>
+
+        <div class="card scrubber-card advanced">
+          <div class="scrubber-top">
+            <div class="scrubber-controls">
+              <button type="button" id="playPauseBtn" class="btn btn-secondary btn-sm">Play simulation</button>
+              <button type="button" id="jumpMeetBtn" class="btn btn-primary btn-sm">Jump to meeting point</button>
+            </div>
+            <div class="scrubber-clock">
+              <span class="muted">Time:</span>
+              <strong id="simClockDisplay" class="mono">—</strong>
+              <span class="sep">|</span>
+              <span class="muted">Distance apart:</span>
+              <strong id="simSeparationDisplay" class="mono accent-green">—</strong>
+            </div>
+          </div>
+          <input type="range" id="timeScrubber" class="time-slider" min="0" max="1000" value="500" />
+          <div class="scrubber-bounds">
+            <span id="simStartLabel" class="mono muted">—</span>
+            <span id="simEndLabel" class="mono muted">—</span>
+          </div>
+          <div class="live-telemetry-grid">
+            <div class="telemetry-card tel-a" id="telemetryA"></div>
+            <div class="telemetry-card tel-b" id="telemetryB"></div>
+          </div>
+        </div>
+
+        <div class="viz-grid advanced">
+          <div class="card viz-card">
+            <div class="viz-header">
+              <div>
+                <h3>Route map</h3>
+                <p class="muted">Station locations, both routes and where each train is</p>
+              </div>
+              <div class="legend">
+                <span class="leg-item"><i class="swatch sw-a"></i> Train A</span>
+                <span class="leg-item"><i class="swatch sw-b"></i> Train B</span>
+                <span class="leg-item"><i class="swatch sw-m"></i> Meeting point</span>
+              </div>
+            </div>
+            <div id="geoMapContainer" class="svg-stage"></div>
+          </div>
+
+          <div class="card viz-card">
+            <div class="viz-header">
+              <div>
+                <h3>Time–distance chart</h3>
+                <p class="muted">Each train is a line; where the lines cross, the trains meet</p>
+              </div>
+            </div>
+            <div id="mareyContainer" class="svg-stage"></div>
+          </div>
+        </div>
+
+        <div class="details-grid advanced">
+          <div class="card">
+            <h3>Common stations</h3>
+            <p class="muted">Stations on both routes, and whether both trains are there together</p>
+            <div id="commonStationsTableWrap" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <h3>Timetables</h3>
+            <p class="muted">All stops for both trains, including delays</p>
+            <div class="timetables-split" id="timetablesSplit"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLANNER -->
+    <section id="tab-planner" class="tab-panel">
+      <div class="section-intro">
+        <h2>Plan &amp; pickup</h2>
+        <p class="muted">Plan a meeting before you book, or find out when to leave home to meet a train.</p>
+      </div>
+      <div class="planner-cards">
+        <div class="card">
+          <div class="card-title-row"><span class="feature-ico"><svg class="ico"><use href="#i-swap" /></svg></span><div><h3>Which train should I take?</h3><p class="muted">Your friend's train is fixed. Find trains that meet it on the way.</p></div></div>
+          <form id="reverseForm" class="stack-form">
+            <div class="form-row">
+              <label class="grow"><span>Friend's train</span><select id="revFriendTrain" required></select></label>
+            </div>
+            <div class="form-row">
+              <label><span>Friend's journey date</span><input type="date" id="revFriendDate" required /></label>
+              <label class="delay-input"><span>Friend's delay</span><input type="number" id="revFriendDelay" value="0" min="-60" max="720" step="5" /></label>
+            </div>
+            <div class="form-row">
+              <label class="grow"><span>I will board at (optional)</span><select id="revFromStation"></select></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Find trains</button>
+          </form>
+          <div id="reverseResults" class="planner-results"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row"><span class="feature-ico"><svg class="ico"><use href="#i-car" /></svg></span><div><h3>Pickup &amp; station visit</h3><p class="muted">Picking someone up, or meeting a train that passes your city? Know when to leave.</p></div></div>
+          <form id="pickupForm" class="stack-form">
+            <div class="form-row">
+              <label class="grow"><span>Train</span><select id="pickTrain" required></select></label>
+            </div>
+            <div class="form-row">
+              <label><span>Train's start date</span><input type="date" id="pickDate" required /></label>
+              <label class="grow"><span>Station</span><select id="pickStation" required></select></label>
+            </div>
+            <div class="form-row">
+              <label><span>Travel time to station (min)</span><input type="number" id="pickTravel" value="30" min="0" max="300" step="5" /></label>
+              <label><span>Extra time (min)</span><input type="number" id="pickBuffer" value="15" min="0" max="120" step="5" /></label>
+              <label class="delay-input"><span>Delay</span><input type="number" id="pickDelay" placeholder="auto" min="-60" max="720" step="5" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">When should I leave?</button>
+          </form>
+          <div id="pickupResult" class="planner-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TRAIN ROUTES -->
+    <section id="tab-routes" class="tab-panel">
+      <div class="card route-search-card">
+        <div class="section-head">
+          <div>
+            <h3>Trains between stations</h3>
+            <p class="muted">Find trains from one station to another (or passing one station) and see the full route.</p>
+          </div>
+        </div>
+        <form id="routeCheckForm" class="route-check-form">
+          <label>
+            <span>From station (or passing station)</span>
+            <select id="routeFromStation"></select>
+          </label>
+          <div class="route-swap-wrap">
+            <button type="button" id="swapRouteStationsBtn" class="icon-btn" title="Swap from and to"><svg class="ico"><use href="#i-swap" /></svg></button>
+          </div>
+          <label>
+            <span>To station (optional)</span>
+            <select id="routeToStation"></select>
+          </label>
+          <div class="route-check-actions">
+            <button type="submit" class="btn btn-primary">Search trains</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="directory-layout" style="margin-top:18px">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3>Matching trains</h3>
+              <p id="routeMatchSubtitle" class="muted">Choose stations above and search</p>
+            </div>
+          </div>
+          <div id="routeMatchesList" class="train-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 id="routeDetailTitle">Route map &amp; segments</h3>
+              <p id="routeDetailMeta" class="muted">Choose a train to see its full route</p>
+            </div>
+            <select id="routeDirectTrainSelect" style="max-width:250px"></select>
+          </div>
+          <div id="singleRouteMapContainer" class="svg-stage" style="min-height:330px;margin-bottom:12px"></div>
+          <div id="routeSegmentsTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRAINS -->
+    <section id="tab-directory" class="tab-panel">
+      <div class="directory-toolbar card">
+        <div class="search-box">
+          <input type="text" id="trainSearchInput" placeholder="Search by train number, name or city (e.g. 12951, Bhopal, Rajdhani)" />
+        </div>
+        <button type="button" id="openAddTrainModalBtn" class="btn btn-primary">Add a train</button>
+      </div>
+      <div class="directory-layout">
+        <div id="trainDirectoryList" class="train-list card"></div>
+        <div id="trainInspector" class="train-inspector card">
+          <div class="empty-state">Choose a train from the list to see its stops, update its delay, or use it for a meeting.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SAVED MEETUPS -->
+    <section id="tab-meetups" class="tab-panel">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3>Saved meetup rooms</h3>
+            <p class="muted">Meetup plans with share links, live positions and check-ins.</p>
+          </div>
+          <button type="button" id="refreshMeetupsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+        </div>
+        <div id="savedMeetupsList" class="saved-meetups-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <span>Designed &amp; developed by</span>
+        <strong>Anurag Raghuwanshi</strong>
+        <a class="linkedin-btn" href="https://www.linkedin.com/in/anurag-raghuwanshi-b587ba33b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+      <small class="footer-note">Not affiliated with Indian Railways · Chameli Devi Group of Institutions, Indore</small>
+    </div>
+  </footer>
+
+  <div id="addTrainModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h3>Add a train</h3>
+        <button type="button" id="closeAddTrainModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <form id="addTrainForm" class="modal-body">
+        <div class="form-row">
+          <label>
+            <span>Train number</span>
+            <input type="text" id="newTrainNumber" placeholder="e.g. 22999" required />
+          </label>
+          <label class="grow">
+            <span>Train name</span>
+            <input type="text" id="newTrainName" placeholder="e.g. Western Special Express" required />
+          </label>
+          <label>
+            <span>Type</span>
+            <select id="newTrainType">
+              <option>Express</option>
+              <option>Superfast</option>
+              <option>Rajdhani</option>
+              <option>Shatabdi</option>
+              <option>Vande Bharat</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="stops-builder-head">
+          <h4>Stops (at least 2)</h4>
+          <button type="button" id="addStopRowBtn" class="btn btn-secondary btn-sm">Add stop</button>
+        </div>
+        <div id="customStopsContainer" class="custom-stops-list"></div>
+        <div id="addTrainError" class="error-banner hidden"></div>
+        <div class="modal-footer">
+          <button type="button" id="cancelAddTrainBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save train</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="shareModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-backdrop" data-close-share></div>
+    <div class="modal-card card share-card">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-meet">MEETUP ROOM READY</span>
+          <h3 id="shareModalTitle">Share this plan</h3>
+        </div>
+        <button type="button" class="icon-btn" data-close-share aria-label="Close">✕</button>
+      </div>
+      <p id="sharePlanSummary" class="share-summary"></p>
+      <label class="share-link-label">
+        <span>Meetup link</span>
+        <div class="share-link-row">
+          <input type="text" id="shareLinkInput" readonly />
+          <button type="button" id="shareCopyBtn" class="btn btn-primary btn-sm">Copy</button>
+        </div>
+      </label>
+      <div class="share-buttons">
+        <button type="button" id="shareWhatsappBtn" class="btn share-wa">WhatsApp</button>
+        <button type="button" id="shareTelegramBtn" class="btn share-tg">Telegram</button>
+        <button type="button" id="shareSmsBtn" class="btn btn-secondary">SMS</button>
+        <button type="button" id="shareNativeBtn" class="btn btn-secondary hidden">More apps</button>
+      </div>
+      <div id="shareLocalhostNote" class="share-note hidden">
+        <div>A <strong>localhost</strong> link opens only on this computer.</div>
+        <div id="shareLanBox" class="hidden">
+          <span>For a friend on the <strong>same Wi-Fi</strong>, share this link instead:</span>
+          <button type="button" id="useLanLinkBtn" class="btn btn-secondary btn-sm">Use Wi-Fi link</button>
+        </div>
+        <div class="share-note-small">To share with anyone, anywhere, the app needs to be hosted online.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/picker.js"></script>
+  <script src="/visualizer.js"></script>
+  <script src="/app.js"></script>
+  <script src="/features.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meet on Track — Meet your friend on the way</title>
+  <meta name="description" content="Travelling on different trains? Find where you and your friend can meet on the way." />
+  <meta name="theme-color" content="#1b1446" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/simple.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4z" /></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></symbol>
+      <symbol id="i-details" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></symbol>
+      <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z" /><path d="M14 4v12" stroke-dasharray="2 2" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" /></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-meet" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20c0-3.3 2.7-6 6-6 1.6 0 3 .6 4 1.6A5.6 5.6 0 0 1 16 14c3.3 0 6 2.7 6 6" /></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12 12 20 3 11V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19.5" r="1" /></symbol>
+    </defs>
+  </svg>
+  <!-- ====================== HERO ====================== -->
+  <header class="hero" id="top">
+    <div class="sky photo-sky" role="img" aria-label="Indian railway platform at dusk"></div>
+    <div class="hero-shade"></div>
+
+    <nav class="nav">
+      <a class="logo" href="/">
+        <img src="/icons/icon.svg" alt="" width="40" height="40" />
+        <span>Meet on Track</span>
+      </a>
+      <div class="nav-right">
+        <button type="button" id="langBtn" class="pill-btn" aria-label="Change language">हिंदी</button>
+        <a class="pill-btn ghost" href="/details" data-i18n="advanced">Detailed view</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <span class="badge" data-i18n="badge">For everyday rail travellers</span>
+      <h1 id="heroTitle" data-i18n-html="heroTitle">Two trains.<br /><span>One meeting.</span></h1>
+      <p id="heroSub" class="hero-sub" data-i18n="heroSub">Are you and your friend on different trains? Tell us both trains — we'll tell you where you can meet on the way.</p>
+
+      <div class="mode-switch" role="tablist">
+        <button type="button" class="mode-btn active" data-mode="meet" role="tab" aria-selected="true"><svg class="ico"><use href="#i-meet" /></svg> <span data-i18n="modeMeet">Meet a friend</span></button>
+        <button type="button" class="mode-btn" data-mode="track" role="tab" aria-selected="false"><svg class="ico"><use href="#i-pin" /></svg> <span data-i18n="modeTrack">Live Train Status</span></button>
+        <button type="button" class="mode-btn" data-mode="route" role="tab" aria-selected="false"><svg class="ico"><use href="#i-swap" /></svg> <span data-i18n="modeRoute">Station to station</span></button>
+      </div>
+
+      <form id="routeForm" class="search-card route-home hidden">
+        <label class="field">
+          <span class="field-label"><span class="dot dot-a"></span><span data-i18n="fromStation">From station</span></span>
+          <select id="fromStation" required></select>
+        </label>
+        <button type="button" id="swapStations" class="swap-btn" aria-label="Swap stations"><svg class="ico"><use href="#i-swap" /></svg></button>
+        <label class="field">
+          <span class="field-label"><span class="dot dot-b"></span><span data-i18n="toStation">To station</span></span>
+          <select id="toStation" required></select>
+        </label>
+        <label class="field field-date">
+          <span class="field-label"><svg class="ico"><use href="#i-calendar" /></svg> <span data-i18n="travelDate">Travel date</span></span>
+          <input type="date" id="routeDate" required />
+        </label>
+        <button type="submit" class="find-btn"><span data-i18n="routeBtn">Find trains</span> <span class="arrow">→</span></button>
+      </form>
+
+      <form id="trackHomeForm" class="search-card track-home hidden">
+        <label class="field">
+          <span class="field-label"><span class="dot dot-a"></span><span data-i18n="anyTrain">Train number or name</span></span>
+          <select id="trackTrain" required></select>
+        </label>
+        <p class="track-home-note" data-i18n="trackNote">On the train? You can share your journey with whoever is picking you up.</p>
+        <button type="submit" class="find-btn"><span data-i18n="trackBtn">Show live status</span> <span class="arrow">→</span></button>
+      </form>
+
+      <form id="findForm" class="search-card">
+        <label class="field">
+          <span class="field-label"><span class="dot dot-a"></span><span data-i18n="yourTrain">Your train</span></span>
+          <select id="trainA" required></select>
+        </label>
+        <label class="field">
+          <span class="field-label"><span class="dot dot-b"></span><span data-i18n="friendTrain">Friend's train</span></span>
+          <select id="trainB" required></select>
+        </label>
+        <label class="field field-date">
+          <span class="field-label"><svg class="ico"><use href="#i-calendar" /></svg> <span data-i18n="travelDate">Travel date</span></span>
+          <input type="date" id="travelDate" required />
+        </label>
+        <button type="submit" class="find-btn"><span data-i18n="findBtn">Find where we meet</span> <span class="arrow">→</span></button>
+      </form>
+      <button type="button" id="exampleBtn" class="example-link" data-i18n="exampleBtn">Not sure? See an example →</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================== TRAINS BETWEEN STATIONS ====================== -->
+    <section id="routeResult" class="route-result hidden" aria-live="polite">
+      <div class="route-head">
+        <div>
+          <h2 id="routeTitle">—</h2>
+          <p id="routeSub" class="muted">—</p>
+        </div>
+      </div>
+      <div id="routeList" class="route-list"></div>
+      <p class="route-note muted" data-i18n="routeNote">Timetable data comes from public railway timetables and may change. Check with Indian Railways before you travel.</p>
+    </section>
+
+    <!-- ====================== RESULT ====================== -->
+    <section id="result" class="result hidden" aria-live="polite">
+      <div class="result-card">
+        <div class="result-photo" id="resPhoto">
+          <div class="result-top">
+            <div class="result-emoji" id="resEmoji"><svg class="ico"><use href="#i-meet" /></svg></div>
+            <div>
+              <span class="status-chip" id="resChip"></span>
+              <h2 id="resTitle">—</h2>
+              <p id="resText" class="res-text">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey" id="journey"></div>
+
+        <div class="result-grid">
+          <div class="chance" id="chanceBox"></div>
+          <div class="countdown" id="countdownBox"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="act act-wa" id="shareBtn"><svg class="ico"><use href="#i-send" /></svg> <span data-i18n="shareBtn">Send to my friend</span></button>
+          <button type="button" class="act" id="remindBtn"><svg class="ico"><use href="#i-bell" /></svg> <span data-i18n="remindBtn">Remind me</span></button>
+          <button type="button" class="act" id="liveBtn"><svg class="ico"><use href="#i-pin" /></svg> <span data-i18n="liveBtn">Live tracking</span></button>
+          <button type="button" class="act ghost" id="detailsBtn"><svg class="ico"><use href="#i-details" /></svg> <span data-i18n="detailsBtn">See full details</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== HOW IT WORKS ====================== -->
+    <section class="steps">
+      <h2 data-i18n="howTitle">How it works</h2>
+      <div class="step-grid">
+        <div class="step"><span class="step-num">1</span><span class="step-ico"><svg class="ico"><use href="#i-ticket" /></svg></span><h3 data-i18n="step1t">Pick both trains</h3><p data-i18n="step1">Your train and your friend's train, and the date.</p></div>
+        <div class="step"><span class="step-num">2</span><span class="step-ico"><svg class="ico"><use href="#i-pin" /></svg></span><h3 data-i18n="step2t">We find the spot</h3><p data-i18n="step2">The station where both trains stop together — or where they pass each other.</p></div>
+        <div class="step"><span class="step-num">3</span><span class="step-ico"><svg class="ico"><use href="#i-share" /></svg></span><h3 data-i18n="step3t">Share the plan</h3><p data-i18n="step3">Share the plan. If a train runs late, the plan updates for both of you.</p></div>
+      </div>
+    </section>
+
+    <!-- ====================== PHOTO CARDS ====================== -->
+    <section class="gallery">
+      <h2 data-i18n="popularTitle">Try a popular journey</h2>
+      <p class="muted" data-i18n="popularSub">Tap a card to see where these trains meet.</p>
+      <div class="cards">
+        <button type="button" class="photo-card" data-a="12951" data-b="12952">
+          <div class="photo-wrap"><img class="photo" src="/photos/night-station.jpg" alt="Train standing at a station at night" loading="lazy" /></div>
+          <div class="photo-info">
+            <span class="photo-tag">Night Rajdhani</span>
+            <strong>Mumbai ↔ Delhi</strong>
+            <span class="muted">12951 × 12952</span>
+          </div>
+        </button>
+
+        <button type="button" class="photo-card" data-a="12007" data-b="12008">
+          <div class="photo-wrap"><img class="photo" src="/photos/vande-bharat.jpg" alt="Orange and grey express train on the tracks" loading="lazy" /></div>
+          <div class="photo-info">
+            <span class="photo-tag">Day express</span>
+            <strong>Chennai ↔ Bengaluru</strong>
+            <span class="muted">12007 × 12008</span>
+          </div>
+        </button>
+
+        <button type="button" class="photo-card" data-a="12301" data-b="12302">
+          <div class="photo-wrap"><img class="photo" src="/photos/foggy-train.jpg" alt="Train running through winter fog" loading="lazy" /></div>
+          <div class="photo-info">
+            <span class="photo-tag">Winter fog run</span>
+            <strong>Howrah ↔ Delhi</strong>
+            <span class="muted">12301 × 12302</span>
+          </div>
+        </button>
+
+        <button type="button" class="photo-card" data-a="12925" data-b="12951">
+          <div class="photo-wrap"><img class="photo" src="/photos/busy-platform.jpg" alt="People walking on a busy train platform" loading="lazy" /></div>
+          <div class="photo-info">
+            <span class="photo-tag">Platform meetup</span>
+            <strong>Western line overtake</strong>
+            <span class="muted">12925 × 12951</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section class="photo-banner">
+      <img src="/photos/red-engine.jpg" alt="Red and white Indian Railways engine at a station" loading="lazy" />
+      <div class="banner-text">
+        <h2 data-i18n="bannerTitle">Your next journey is a chance to meet</h2>
+        <p data-i18n="bannerSub">Pick two trains and see where they cross paths.</p>
+        <a href="#top" class="find-btn" data-i18n="bannerBtn">Plan a meeting</a>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div><span class="trust-ico"><svg class="ico"><use href="#i-tag" /></svg></span><span data-i18n="trust1">Free to use</span></div>
+      <div><span class="trust-ico"><svg class="ico"><use href="#i-lock" /></svg></span><span data-i18n="trust2">Location shared only when you choose</span></div>
+      <div><span class="trust-ico"><svg class="ico"><use href="#i-wifi" /></svg></span><span data-i18n="trust3">Works offline after first use</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <span data-i18n="madeBy">Designed &amp; developed by</span> <strong>Anurag Raghuwanshi</strong>
+      <a class="li-btn" href="https://www.linkedin.com/in/anurag-raghuwanshi-b587ba33b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+    <small class="credits">Photos on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Yash Bhardwaj, Ziaur Rehman, Gaurav Sharma, Shivansh Singh, Dhruv Bhatt and Adhirej J R Nair</small>
+    <small data-i18n="disclaimer">Not affiliated with Indian Railways · Chameli Devi Group of Institutions, Indore</small>
+  </footer>
+
+  <!-- Share sheet -->
+  <div id="shareSheet" class="sheet hidden" role="dialog" aria-modal="true">
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-card">
+      <h3 data-i18n="shareTitle">Send the plan to your friend</h3>
+      <div class="share-link"><input id="shareLink" readonly /><button type="button" id="copyBtn" data-i18n="copy">Copy</button></div>
+      <div class="sheet-actions">
+        <a id="waLink" class="act act-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" class="act ghost" data-close data-i18n="close">Close</button>
+      </div>
+      <p id="localNote" class="local-note hidden" data-i18n="localNote">This link uses "localhost" and opens only on this computer. Put the app online to share it with anyone.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/picker.js"></script>
+  <script src="/simple.js"></script>
+</body>
+</html>

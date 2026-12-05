@@ -1,0 +1,25 @@
+# Installed packages (npm install brings them back)
+node_modules/
+
+# Database: created and seeded by the app on start
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+
+# All-India raw data (about 95 MB): download from datameet/railways, see README
+data/raw/
+
+# Demo video is too big for GitHub (80 MB) — upload it to YouTube or Google Drive and link it in the README
+demo-video/
+
+# Editor and tool settings
+.claude/
+.vscode/
+
+# Logs, secrets and system files
+*.log
+npm-debug.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db
