@@ -1,6 +1,6 @@
 # Meet on Track — v2
 
-**Designed & developed by Anurag Raghuwanshi** · [LinkedIn](https://www.linkedin.com/in/anurag-raghuwanshi-b587ba33b)
+**Designed & developed by Anurag Raghuwanshi** · [LinkedIn](https://www.linkedin.com/in/anurag-raghuwanshi-dev)
 
 A full-stack railway meet-point calculator for two people travelling on different trains: route checker, Marey time-distance diagram, shared meetup rooms — and, in v2, live GPS delays, a feasibility score, smart alerts, a journey planner and an installable app.
 
