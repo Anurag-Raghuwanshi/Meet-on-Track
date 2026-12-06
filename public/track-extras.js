@@ -734,6 +734,8 @@
     if (alarmForThisTrain() && !$('alarmCard').dataset.touched) openCard('alarmCard');
     // a friend who opened a shared link came to plan the pickup
     if (S.mode === 'trip' && !S.owner && !$('pickupCard').dataset.touched) openCard('pickupCard');
+    // someone who already chose a pickup station (for example from the home page) sees the plan
+    if (S.mode === 'train' && S.pickup && !$('pickupCard').dataset.touched) openCard('pickupCard');
   }
 
   // ================================================================ wiring

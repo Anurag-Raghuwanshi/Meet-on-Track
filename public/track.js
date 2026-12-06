@@ -983,8 +983,27 @@
         }
         $('runSelect').value = d;
       }
+      // Coming from the home page's "Pick someone up": station and travel time are already chosen.
+      const pickup = params.get('pickup');
+      if (pickup) {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // our jump below wins over the browser's
+        state.pickup = pickup;
+        state.pickupTouched = true;
+        const travel = params.get('travel');
+        if (travel !== null && travel !== '') { $('pickupTravel').value = travel; state.travelTouched = true; }
+      }
       await loadTrainStatus();
       startAutoRefresh();
+      if (pickup) {
+        // jump straight to "when to leave home" as soon as the card is on the page
+        let tries = 0;
+        const jump = () => {
+          const card = $('pickupCard');
+          if (card.offsetParent === null && tries++ < 25) return setTimeout(jump, 200);
+          window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 12, behavior: 'auto' });
+        };
+        setTimeout(jump, 200);
+      }
     } else if (train) {
       // A link with a train number that is not in the timetable.
       toast(t().trainNotFound(train));

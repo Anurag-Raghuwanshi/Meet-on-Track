@@ -308,7 +308,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
   .search-card.route-home { grid-template-columns: 1fr; }
   .swap-btn { justify-self: center; height: 40px; margin: -4px 0; transform: rotate(90deg); }
   .swap-btn:hover { transform: rotate(270deg); }
-  .mode-switch { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; border-radius: 18px; }
+  .mode-switch { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; border-radius: 18px; }
   .mode-btn { flex-direction: column; justify-content: center; gap: 3px; padding: 8px 4px; font-size: 0.78rem; line-height: 1.2; border-radius: 14px; text-align: center; }
   .step-grid, .trust { grid-template-columns: 1fr; }
   .cards { grid-template-columns: 1fr; }

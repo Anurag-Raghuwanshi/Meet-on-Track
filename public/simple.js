@@ -9,6 +9,15 @@
       langBtn: 'हिंदी',
       advanced: 'Detailed view',
       modeMeet: 'Meet a friend',
+      modePickup: 'Pick someone up',
+      heroTitlePickup: 'Picking someone up<br /><span>from the train?</span>',
+      heroSubPickup: 'We tell you where the train is and when to leave home — and your phone rings when it is time.',
+      whichTrain: 'Which train are they on?',
+      pickupAt: 'Station where you pick them up',
+      travelToStation: 'Minutes from home to station',
+      pickupBtn: 'Plan my pickup',
+      chooseTrain: 'Choose the train first',
+      chooseStation: 'Choose the station',
       modeTrack: 'Live Train Status',
       anyTrain: 'Train number or name',
       trackNote: 'On the train? You can share your journey with whoever is picking you up.',
@@ -48,17 +57,17 @@
       liveBtn: 'Track both trains live',
       detailsBtn: 'See full details',
       howTitle: 'How it works',
-      step1t: 'Pick both trains',
-      step1: "Your train and your friend's train, and the date.",
-      step2t: 'We find the spot',
-      step2: 'The station where both trains stop together — or where they pass each other.',
-      step3t: 'Share the plan',
-      step3: 'Send one link to your friend. If a train runs late, the plan updates for both of you.',
+      step1t: 'Choose the train',
+      step1: 'The train your family member or friend is on.',
+      step2t: 'Choose the station',
+      step2: 'Where you will pick them up, and how many minutes it takes you to get there.',
+      step3t: 'Your phone rings',
+      step3: 'When it is time to leave home. If the train runs late, the time moves by itself.',
       bannerTitle: 'Your next journey is a chance to meet',
       bannerSub: 'Pick two trains and see where they cross paths.',
       bannerBtn: 'Plan a meeting',
-      popularTitle: 'Try a popular journey',
-      popularSub: 'Tap a card to see where these trains meet.',
+      popularTitle: 'Meeting a friend on the way?',
+      popularSub: 'Two people on two different trains can meet at a station on the way. Tap a card to see where.',
       trust1: 'Free to use',
       trust2: 'Location shared only when you choose',
       trust3: 'Works offline after first use',
@@ -125,6 +134,15 @@
       langBtn: 'English',
       advanced: 'पूरी जानकारी',
       modeMeet: 'दोस्त से मिलें',
+      modePickup: 'किसी को लेने जाना',
+      heroTitlePickup: 'किसी को स्टेशन<br /><span>लेने जा रहे हैं?</span>',
+      heroSubPickup: 'ट्रेन कहाँ है और घर से कब निकलना है — हम बताएँगे, और समय होने पर फ़ोन बजेगा।',
+      whichTrain: 'वे किस ट्रेन में हैं?',
+      pickupAt: 'किस स्टेशन पर लेने जाएँगे',
+      travelToStation: 'घर से स्टेशन तक कितने मिनट',
+      pickupBtn: 'लेने का प्लान बनाओ',
+      chooseTrain: 'पहले ट्रेन चुनें',
+      chooseStation: 'स्टेशन चुनें',
       modeTrack: 'ट्रेन लाइव स्थिति',
       anyTrain: 'ट्रेन नंबर या नाम',
       trackNote: 'ट्रेन में हैं? जो आपको लेने आ रहा है, उसके साथ अपनी यात्रा शेयर कर सकते हैं।',
@@ -164,17 +182,17 @@
       liveBtn: 'दोनों ट्रेनें लाइव देखें',
       detailsBtn: 'पूरी जानकारी',
       howTitle: 'यह कैसे काम करता है',
-      step1t: 'दोनों ट्रेनें चुनें',
-      step1: 'आपकी ट्रेन, दोस्त की ट्रेन और तारीख़।',
-      step2t: 'हम जगह ढूँढते हैं',
-      step2: 'वह स्टेशन जहाँ दोनों ट्रेनें साथ रुकती हैं — या जहाँ एक-दूसरे को पार करती हैं।',
-      step3t: 'प्लान शेयर करें',
-      step3: 'प्लान शेयर करो। ट्रेन लेट हुई तो प्लान दोनों के लिए अपने-आप बदल जाएगा।',
+      step1t: 'ट्रेन चुनें',
+      step1: 'जिस ट्रेन में आपके घरवाले या दोस्त हैं।',
+      step2t: 'स्टेशन चुनें',
+      step2: 'जहाँ आप लेने जाएँगे, और वहाँ पहुँचने में कितने मिनट लगते हैं।',
+      step3t: 'फ़ोन बजेगा',
+      step3: 'जब घर से निकलने का समय होगा। ट्रेन लेट हुई तो समय अपने आप आगे खिसक जाएगा।',
       bannerTitle: 'अगला सफ़र, किसी अपने से मिलने का मौका',
       bannerSub: 'दो ट्रेनें चुनिए और देखिए वे कहाँ मिलती हैं।',
       bannerBtn: 'मुलाक़ात प्लान करें',
-      popularTitle: 'कोई मशहूर सफ़र आज़माएँ',
-      popularSub: 'कार्ड दबाइए और देखिए ये ट्रेनें कहाँ मिलती हैं।',
+      popularTitle: 'रास्ते में दोस्त से मिलना है?',
+      popularSub: 'अलग-अलग ट्रेनों में बैठे दो लोग रास्ते के किसी स्टेशन पर मिल सकते हैं। कार्ड दबाइए और देखिए कहाँ।',
       trust1: 'बिल्कुल मुफ़्त',
       trust2: 'लोकेशन तभी शेयर होगी जब आप चाहें',
       trust3: 'एक बार खोलने के बाद बिना इंटरनेट भी चलता है',
@@ -302,6 +320,9 @@
     $('trainA').innerHTML = opts;
     $('trainB').innerHTML = opts;
     $('trackTrain').innerHTML = trains.map((tr) => `<option value="${tr.train_number}">${tr.train_number} · ${tr.name}</option>`).join('');
+    $('pickupTrainHome').innerHTML = '<option value=""></option>' + opts;
+    $('pickupTrainHome').value = '';
+    fillPickupStations();
     $('trainA').value = '12951';
     $('trainB').value = '12952';
     $('travelDate').value = today();
@@ -614,6 +635,7 @@
   document.querySelectorAll('[data-close]').forEach((el) => el.addEventListener('click', () => $('shareSheet').classList.add('hidden')));
   document.querySelectorAll('.photo-card').forEach((card) =>
     card.addEventListener('click', () => {
+      setMode('meet');
       $('trainA').value = card.dataset.a;
       $('trainB').value = card.dataset.b;
       findMeeting();
@@ -629,13 +651,14 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    $('pickupHomeForm').classList.toggle('hidden', mode !== 'pickup');
     $('findForm').classList.toggle('hidden', mode !== 'meet');
     $('trackHomeForm').classList.toggle('hidden', mode !== 'track');
     $('routeForm').classList.toggle('hidden', mode !== 'route');
     $('exampleBtn').classList.toggle('hidden', mode !== 'meet');
     if (mode !== 'route') $('routeResult').classList.add('hidden');
     // the heading and the line under it explain the chosen option in plain words
-    const suffix = mode === 'track' ? 'Track' : mode === 'route' ? 'Route' : '';
+    const suffix = mode === 'track' ? 'Track' : mode === 'route' ? 'Route' : mode === 'pickup' ? 'Pickup' : '';
     $('heroTitle').dataset.i18nHtml = `heroTitle${suffix}`;
     $('heroSub').dataset.i18n = `heroSub${suffix}`;
     $('heroTitle').innerHTML = t()[`heroTitle${suffix}`];
@@ -654,7 +677,39 @@
     if (n) location.href = `/track?train=${encodeURIComponent(n)}`;
   });
   const startMode = new URLSearchParams(location.search).get('mode');
-  if (startMode === 'track' || startMode === 'route') setMode(startMode);
+  setMode(['meet', 'track', 'route'].includes(startMode) ? startMode : 'pickup');
+
+  // ---------------------------------------------------------------- pick someone up
+  // Train -> its stations -> minutes from home; the Live Train Status page then shows
+  // when to leave and rings at that time.
+  async function fillPickupStations() {
+    const sel = $('pickupStationHome');
+    const n = $('pickupTrainHome').value;
+    if (!n) { sel.innerHTML = `<option value="">${t().chooseTrain}</option>`; sel.disabled = true; return; }
+    try {
+      const { train } = await api(`/api/trains/${encodeURIComponent(n)}`);
+      const stops = train.stops.slice(1); // nobody is picked up at the first station
+      sel.innerHTML = `<option value="">${t().chooseStation}</option>` + stops.map((s) => `<option value="${s.station_code}">${s.station_name} (${s.station_code}) · ${s.arrival_time}</option>`).join('');
+      sel.disabled = false;
+      if (stops.length) sel.value = stops[stops.length - 1].station_code; // most people get down at the end
+    } catch (err) {
+      toast(err.message);
+    }
+  }
+  $('pickupTrainHome').addEventListener('change', fillPickupStations);
+  // "Plan a meeting" in the banner goes back up with "Meet a friend" chosen
+  $('bannerBtn').addEventListener('click', () => setMode('meet'));
+  const savedTravel = localStorage.getItem('mot.travelMin');
+  if (savedTravel) $('pickupTravelHome').value = savedTravel;
+  $('pickupHomeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const train = $('pickupTrainHome').value;
+    const station = $('pickupStationHome').value;
+    if (!train || !station) return toast(train ? t().chooseStation : t().chooseTrain);
+    const travel = Math.max(0, Number($('pickupTravelHome').value || 0));
+    localStorage.setItem('mot.travelMin', String(travel));
+    location.href = `/track?${new URLSearchParams({ train, pickup: station, travel: String(travel) })}`;
+  });
 
   // ---------------------------------------------------------------- station to station
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Meet on Track — Meet your friend on the way</title>
-  <meta name="description" content="Travelling on different trains? Find where you and your friend can meet on the way." />
+  <title>Meet on Track — Pick someone up from the train</title>
+  <meta name="description" content="Picking someone up from the train? See where the train is, when to leave home, and get an alarm at the right time. Live train status, station-to-station search and meeting a friend on the way." />
   <meta name="theme-color" content="#1b1446" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
@@ -28,6 +28,7 @@
       <symbol id="i-meet" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" /><circle cx="16" cy="8" r="3" /><path d="M2 20c0-3.3 2.7-6 6-6 1.6 0 3 .6 4 1.6A5.6 5.6 0 0 1 16 14c3.3 0 6 2.7 6 6" /></symbol>
       <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20 12 12 20 3 11V3h8z" /><circle cx="7.5" cy="7.5" r="1.5" /></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M6 17v2M18 17v2" /><path d="M4 17v-5l2-5h12l2 5v5z" /><circle cx="8" cy="14" r="1" /><circle cx="16" cy="14" r="1" /></symbol>
       <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0" /><circle cx="12" cy="19.5" r="1" /></symbol>
     </defs>
   </svg>
@@ -49,14 +50,31 @@
 
     <div class="hero-content">
       <span class="badge" data-i18n="badge">For everyday rail travellers</span>
-      <h1 id="heroTitle" data-i18n-html="heroTitle">Two trains.<br /><span>One meeting.</span></h1>
-      <p id="heroSub" class="hero-sub" data-i18n="heroSub">Are you and your friend on different trains? Tell us both trains — we'll tell you where you can meet on the way.</p>
+      <h1 id="heroTitle" data-i18n-html="heroTitlePickup">Picking someone up<br /><span>from the train?</span></h1>
+      <p id="heroSub" class="hero-sub" data-i18n="heroSubPickup">We tell you where the train is and when to leave home — and your phone rings when it is time.</p>
 
       <div class="mode-switch" role="tablist">
-        <button type="button" class="mode-btn active" data-mode="meet" role="tab" aria-selected="true"><svg class="ico"><use href="#i-meet" /></svg> <span data-i18n="modeMeet">Meet a friend</span></button>
+        <button type="button" class="mode-btn active" data-mode="pickup" role="tab" aria-selected="true"><svg class="ico"><use href="#i-car" /></svg> <span data-i18n="modePickup">Pick someone up</span></button>
+        <button type="button" class="mode-btn" data-mode="meet" role="tab" aria-selected="false"><svg class="ico"><use href="#i-meet" /></svg> <span data-i18n="modeMeet">Meet a friend</span></button>
         <button type="button" class="mode-btn" data-mode="track" role="tab" aria-selected="false"><svg class="ico"><use href="#i-pin" /></svg> <span data-i18n="modeTrack">Live Train Status</span></button>
         <button type="button" class="mode-btn" data-mode="route" role="tab" aria-selected="false"><svg class="ico"><use href="#i-swap" /></svg> <span data-i18n="modeRoute">Station to station</span></button>
       </div>
+
+      <form id="pickupHomeForm" class="search-card pickup-home">
+        <label class="field">
+          <span class="field-label"><span class="dot dot-a"></span><span data-i18n="whichTrain">Which train are they on?</span></span>
+          <select id="pickupTrainHome" required></select>
+        </label>
+        <label class="field">
+          <span class="field-label"><svg class="ico"><use href="#i-pin" /></svg> <span data-i18n="pickupAt">Station where you pick them up</span></span>
+          <select id="pickupStationHome" required></select>
+        </label>
+        <label class="field field-date">
+          <span class="field-label"><svg class="ico"><use href="#i-clock" /></svg> <span data-i18n="travelToStation">Minutes from home to station</span></span>
+          <input type="number" id="pickupTravelHome" value="30" min="0" max="300" step="5" required />
+        </label>
+        <button type="submit" class="find-btn"><span data-i18n="pickupBtn">Plan my pickup</span> <span class="arrow">→</span></button>
+      </form>
 
       <form id="routeForm" class="search-card route-home hidden">
         <label class="field">
@@ -84,7 +102,7 @@
         <button type="submit" class="find-btn"><span data-i18n="trackBtn">Show live status</span> <span class="arrow">→</span></button>
       </form>
 
-      <form id="findForm" class="search-card">
+      <form id="findForm" class="search-card hidden">
         <label class="field">
           <span class="field-label"><span class="dot dot-a"></span><span data-i18n="yourTrain">Your train</span></span>
           <select id="trainA" required></select>
@@ -99,7 +117,7 @@
         </label>
         <button type="submit" class="find-btn"><span data-i18n="findBtn">Find where we meet</span> <span class="arrow">→</span></button>
       </form>
-      <button type="button" id="exampleBtn" class="example-link" data-i18n="exampleBtn">Not sure? See an example →</button>
+      <button type="button" id="exampleBtn" class="example-link hidden" data-i18n="exampleBtn">Not sure? See an example →</button>
     </div>
   </header>
 
@@ -150,9 +168,9 @@
     <section class="steps">
       <h2 data-i18n="howTitle">How it works</h2>
       <div class="step-grid">
-        <div class="step"><span class="step-num">1</span><span class="step-ico"><svg class="ico"><use href="#i-ticket" /></svg></span><h3 data-i18n="step1t">Pick both trains</h3><p data-i18n="step1">Your train and your friend's train, and the date.</p></div>
-        <div class="step"><span class="step-num">2</span><span class="step-ico"><svg class="ico"><use href="#i-pin" /></svg></span><h3 data-i18n="step2t">We find the spot</h3><p data-i18n="step2">The station where both trains stop together — or where they pass each other.</p></div>
-        <div class="step"><span class="step-num">3</span><span class="step-ico"><svg class="ico"><use href="#i-share" /></svg></span><h3 data-i18n="step3t">Share the plan</h3><p data-i18n="step3">Share the plan. If a train runs late, the plan updates for both of you.</p></div>
+        <div class="step"><span class="step-num">1</span><span class="step-ico"><svg class="ico"><use href="#i-ticket" /></svg></span><h3 data-i18n="step1t">Choose the train</h3><p data-i18n="step1">The train your family member or friend is on.</p></div>
+        <div class="step"><span class="step-num">2</span><span class="step-ico"><svg class="ico"><use href="#i-pin" /></svg></span><h3 data-i18n="step2t">Choose the station</h3><p data-i18n="step2">Where you will pick them up, and how many minutes it takes you to get there.</p></div>
+        <div class="step"><span class="step-num">3</span><span class="step-ico"><svg class="ico"><use href="#i-bell" /></svg></span><h3 data-i18n="step3t">Your phone rings</h3><p data-i18n="step3">Share the plan. If a train runs late, the plan updates for both of you.</p></div>
       </div>
     </section>
 
@@ -204,7 +222,7 @@
       <div class="banner-text">
         <h2 data-i18n="bannerTitle">Your next journey is a chance to meet</h2>
         <p data-i18n="bannerSub">Pick two trains and see where they cross paths.</p>
-        <a href="#top" class="find-btn" data-i18n="bannerBtn">Plan a meeting</a>
+        <a href="#top" id="bannerBtn" class="find-btn" data-i18n="bannerBtn">Plan a meeting</a>
       </div>
     </section>
 
