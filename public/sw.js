@@ -1,5 +1,5 @@
 ﻿// Meet on Track service worker: keeps the app shell available offline.
-const CACHE = 'meet-on-track-v18';
+const CACHE = 'meet-on-track-v19';
 const SHELL = [
   '/',
   '/index.html',

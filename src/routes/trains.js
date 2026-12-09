@@ -1,3 +1,4 @@
+const { adminOnly } = require('../middleware/protect');
 const express = require('express');
 const { computeLiveStatus, chooseRunDate } = require('../services/trainStatus');
 const { nowAsJourneyLabelMs } = require('../services/liveTracker');
@@ -66,7 +67,7 @@ function createTrainsRouter(trainService) {
     res.json({ route });
   });
 
-  router.post('/trains', (req, res) => {
+  router.post('/trains', adminOnly, (req, res) => {
     try {
       const train = trainService.createCustomTrain(req.body || {});
       res.status(201).json({ train });
@@ -75,7 +76,7 @@ function createTrainsRouter(trainService) {
     }
   });
 
-  router.patch('/trains/:trainNumber/delay', (req, res) => {
+  router.patch('/trains/:trainNumber/delay', adminOnly, (req, res) => {
     try {
       const { delay_minutes } = req.body || {};
       const updated = trainService.updateTrainDelay(req.params.trainNumber, delay_minutes);

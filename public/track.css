@@ -216,3 +216,7 @@
 .collapsible:not(.open) .card-body { display: none; }
 .collapsible:not(.open) { cursor: pointer; }
 .card-body { display: flex; flex-direction: column; gap: 12px; }
+
+/* Tools for the site admin, and demo mode for presentations */
+body:not(.is-admin) .admin-only { display: none !important; }
+body:not(.show-demo) .demo-only { display: none !important; }

@@ -1,12 +1,13 @@
 {
   "name": "meet-on-track",
   "version": "1.0.0",
-  "description": "Real-time railway meet-point calculator, Marey time-distance visualizer, route checker, and live meetup tracker for two travellers on different trains.",
+  "description": "Live train status, pickup planner with a leave-home alarm, journey sharing for family, and a meet-point finder for two travellers on different trains.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
-    "import:india": "node scripts/import-india-rail.js"
+    "import:india": "node scripts/import-india-rail.js",
+    "build:timetable": "node scripts/build-timetable.js"
   },
   "keywords": [
     "railway",
@@ -19,5 +20,8 @@
   "license": "MIT",
   "dependencies": {
     "express": "^5.1.0"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

@@ -1,0 +1,32 @@
+# Render blueprint for Meet on Track.
+# On render.com: New + → Blueprint → choose this GitHub repository → Apply.
+#
+# Free plan: good for showing the app. The server sleeps after 15 minutes without visitors,
+# and shared journeys are lost when it restarts (the train timetable is always there,
+# because the server unpacks data/timetable.sqlite.gz on start).
+#
+# For real users choose the "starter" plan and keep the database on a disk:
+#   1. change  plan: free  to  plan: starter
+#   2. remove the # in front of the disk lines below
+#   3. add the env var  MEET_ON_TRACK_DB = /var/data/meet-on-track.sqlite
+services:
+  - type: web
+    name: meet-on-track
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Password for admin tools (add a train, change a train's delay). Render makes a random one;
+      # see it under Environment, then open  https://<your-site>/details?admin=<that value>  once.
+      - key: ADMIN_KEY
+        generateValue: true
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1

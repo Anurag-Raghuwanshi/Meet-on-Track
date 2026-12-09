@@ -98,9 +98,22 @@
     showToast._t = setTimeout(() => els.toast.classList.add('hidden'), 3200);
   }
 
+  // Admin tools (add a train, change a train's delay) show only on this computer or for the site admin.
+  // The admin opens /details?admin=KEY once; the key is kept on that phone or computer only.
+  const startParams = new URLSearchParams(window.location.search);
+  if (startParams.get('admin')) {
+    localStorage.setItem('mot.adminKey', startParams.get('admin'));
+    startParams.delete('admin');
+    history.replaceState(null, '', window.location.pathname + (startParams.toString() ? `?${startParams}` : ''));
+  }
+  const onOwnComputer = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+  if (onOwnComputer || localStorage.getItem('mot.adminKey')) document.body.classList.add('is-admin');
+  if (onOwnComputer || startParams.has('demo')) document.body.classList.add('show-demo');
+
   async function api(url, options = {}) {
+    const adminKey = localStorage.getItem('mot.adminKey');
     const res = await fetch(url, {
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...(adminKey ? { 'X-Admin-Key': adminKey } : {}) },
       ...options,
     });
     const data = await res.json();
@@ -571,7 +584,7 @@
           <button class="btn btn-secondary btn-sm" id="useAsBBtn">Use as Train B</button>
         </div>
       </div>
-      <div class="form-row" style="align-items:flex-end;background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--border)">
+      <div class="form-row admin-only" style="align-items:flex-end;background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--border)">
         <label>
           <span>Live Reported Delay (minutes)</span>
           <input type="number" id="inspectorDelayInput" value="${train.delay_minutes}" min="-60" max="720" />

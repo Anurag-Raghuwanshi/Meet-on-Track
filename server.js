@@ -10,6 +10,10 @@ const { createMeetupsRouter } = require('./src/routes/meetups');
 const { createPlannerRouter } = require('./src/routes/planner');
 const { createTripsRouter } = require('./src/routes/trips');
 const { createLiveHub } = require('./src/services/liveHub');
+const { writeLimits } = require('./src/middleware/protect');
+const { prepareDatabase, cleanupOldData } = require('./src/db/timetable');
+
+const PRODUCTION = () => process.env.NODE_ENV === 'production';
 
 function createApp(options = {}) {
   const db = initDatabase(options.dbPath);
@@ -19,7 +23,17 @@ function createApp(options = {}) {
   const liveHub = createLiveHub();
   const app = express();
 
+  // On a host such as Render the app sits behind a proxy; this gives each visitor's real address.
+  if (PRODUCTION()) app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '1mb' }));
+  // Each visitor may write only so many times in 10 minutes (no limit on reading).
+  app.use('/api', writeLimits(options.limits));
 
   app.get('/api/health', (req, res) => {
     const stationCount = db.prepare('SELECT COUNT(*) AS count FROM stations').get().count;
@@ -42,6 +56,7 @@ function createApp(options = {}) {
   // from a friend's phone on the same network.
   app.get('/api/network', (req, res) => {
     const addresses = [];
+    if (PRODUCTION()) return res.json({ addresses, port: null }); // never show a server's own addresses
     for (const list of Object.values(os.networkInterfaces())) {
       for (const a of list || []) {
         if (a.family === 'IPv4' && !a.internal) addresses.push(a.address);
@@ -68,6 +83,8 @@ function createApp(options = {}) {
   // Live Train Status: one train's live status, and shared journeys friends can track.
   const trackPage = path.join(publicDir, 'track.html');
   app.get(['/track', '/trip/:id'], (req, res) => res.sendFile(trackPage));
+  // What is collected, why, and for how long.
+  app.get('/privacy', (req, res) => res.sendFile(path.join(publicDir, 'privacy.html')));
 
   app.use(express.static(publicDir, { index: false }));
 
@@ -95,7 +112,18 @@ function createApp(options = {}) {
 
 if (require.main === module) {
   const port = Number(process.env.PORT || 3456);
-  const { app } = createApp();
+  // A new server has no database yet: unpack the shipped all-India timetable first.
+  if (prepareDatabase()) console.log('Database created from data/timetable.sqlite.gz');
+  const { app, db } = createApp();
+  // Shared journeys and meetup rooms are removed once they are old (see /privacy).
+  const cleanup = () => {
+    try {
+      const gone = cleanupOldData(db);
+      if (gone.trips || gone.meetups) console.log(`Removed old data: ${gone.trips} journeys, ${gone.meetups} meetups`);
+    } catch (err) { console.error('cleanup failed', err); }
+  };
+  cleanup();
+  setInterval(cleanup, 60 * 60 * 1000).unref();
   app.listen(port, () => {
     console.log(`Meet on Track server running at http://localhost:${port}`);
   });

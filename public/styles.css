@@ -393,3 +393,7 @@ input.search-select::-webkit-search-cancel-button { cursor: pointer; }
 .results-container:not(.show-advanced) .advanced { display: none !important; }
 .results-container:not(.show-advanced) .insight-grid { grid-template-columns: 1fr; }
 .more-details-btn { display: flex; margin: 4px auto 18px; justify-content: center; min-height: 46px; padding-inline: 22px; }
+
+/* Tools for the site admin, and demo mode for presentations */
+body:not(.is-admin) .admin-only { display: none !important; }
+body:not(.show-demo) .demo-only { display: none !important; }

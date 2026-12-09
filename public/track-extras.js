@@ -18,6 +18,7 @@
   App.addStrings({
     en: {
       bookIrctc: 'Book on IRCTC',
+      privacyLink: 'Privacy & terms',
       irctcCopied: (n) => `Train ${n} copied. Paste it on IRCTC to book your ticket.`,
       alarmTitle: 'Station alarm',
       alarmHelp: 'Sleep without worry. Your phone rings before your station, and the alarm moves when the train runs late.',
@@ -82,6 +83,7 @@
     },
     hi: {
       bookIrctc: 'IRCTC पर टिकट बुक करें',
+      privacyLink: 'प्राइवेसी और नियम',
       irctcCopied: (n) => `ट्रेन ${n} कॉपी हो गई। IRCTC पर पेस्ट करके टिकट बुक करें।`,
       alarmTitle: 'स्टेशन अलार्म',
       alarmHelp: 'बेफ़िक्र सोइए। आपका स्टेशन आने से पहले फ़ोन बजेगा, और ट्रेन लेट हो तो अलार्म भी आगे खिसक जाएगा।',

@@ -82,13 +82,35 @@ The import never changes stations or trains that are already in the database, so
 
 **Station to station:** on the home page choose *Station to station*, pick two stations (type a name or code), and press *Find trains*.
 
+## Putting it online (Render)
+
+The repository is ready for [Render](https://render.com): `render.yaml` describes the service.
+
+1. Sign in to Render with GitHub, then **New + → Blueprint**, choose this repository and press **Apply**.
+2. Render runs `npm ci --omit=dev` and starts `node server.js` with `NODE_ENV=production`. The site gets an address such as `https://meet-on-track.onrender.com` with HTTPS (phones need HTTPS for GPS sharing and alarms).
+3. On the first start the server unpacks `data/timetable.sqlite.gz` (all 5,190 trains, 8,995 stations and about 391,000 stops, no user data), so nothing else has to be uploaded.
+4. **Free plan:** the server sleeps after 15 minutes without visitors, and shared journeys are lost on a restart. For real users use the **starter** plan with a disk (see the comments in `render.yaml`) and set `MEET_ON_TRACK_DB=/var/data/meet-on-track.sqlite`.
+5. **Own domain (optional):** in Render, *Settings → Custom Domains*, add the domain and copy the DNS record Render shows into the domain seller's DNS settings.
+
+What is different on the public site:
+
+| Setting | What it does |
+|---|---|
+| `ADMIN_KEY` | Password for admin tools (add a train, change a train's delay). Render creates a random one. Open `/details?admin=<key>` once on your own device to see the tools. Without the key these requests get *403*. |
+| Write limits | Each visitor may create journeys, meetups and messages up to 120 times per 10 minutes (GPS updates: 600). Reading is not limited. |
+| Old data | Shared journeys are removed 4 days after they are made, meetup rooms after 30 days (checked every hour). |
+| Privacy page | `/privacy` explains what is collected and for how long (English and Hindi), linked from every page. |
+| Demo mode | Shown only on this computer (`localhost`) or with `?demo` in the address. |
+
+After changing the timetable (`npm run import:india`), run `npm run build:timetable` to refresh `data/timetable.sqlite.gz`.
+
 ## Running tests
 
 ```bash
 npm test
 ```
 
-36 tests: 6 API, 5 meet-engine, 9 v2 feature, 8 live-status / shared-journey, 3 station-to-station, 2 family-sharing / offline and 3 regression tests for bugs found by the test-case run (wrong date, same train, bad requests).
+43 tests: 6 API, 5 meet-engine, 9 v2 feature, 8 live-status / shared-journey, 3 station-to-station, 2 family-sharing / offline, 3 regression tests for bugs found by the test-case run (wrong date, same train, bad requests) and 7 hosting tests (admin key, write limits, shipped timetable, removal of old data, privacy page).
 
 ## Not included yet
 

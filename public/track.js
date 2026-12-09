@@ -943,6 +943,8 @@
   }
 
   async function init() {
+    // Demo mode (place the train at a station) is for presentations: this computer, or a link with ?demo
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) || new URLSearchParams(location.search).has('demo')) document.body.classList.add('show-demo');
     wire();
     const savedTravel = localStorage.getItem('mot.travelMin');
     if (savedTravel) $('pickupTravel').value = savedTravel;
